@@ -13,17 +13,6 @@
       {%- include footer.html -%}
     </main>
 
-    <!-- Clean up gsc.tab parameter from URL if present (Google CSE fallback) -->
-    <script>
-    (function () {
-      var url = window.location.href;
-      var cleaned = url.replace(/[?&]gsc\.tab=\d+/, '').replace(/#gsc\.tab=\d+/, '');
-      if (cleaned !== url) {
-        window.history.replaceState({}, document.title, cleaned);
-      }
-    })();
-    </script>
-
     <!-- Email obfuscation: assemble the address with JS so scrapers
          never see it in the raw HTML source -->
     <script>

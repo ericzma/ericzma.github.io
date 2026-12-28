@@ -14,8 +14,20 @@ layout: default
 (function () {
   var pfBox = document.getElementById('pagefind-search');
   var gcseBox = document.getElementById('gcse-fallback');
-  var params = new URLSearchParams(window.location.search);
-  var q = params.get('q') || '';
+  var u = new URL(window.location.href);
+  var changed = false;
+  if (u.searchParams.has('gsc.tab')) {
+    u.searchParams.delete('gsc.tab');
+    changed = true;
+  }
+  if (/^#gsc\.tab=\d+$/.test(u.hash)) {
+    u.hash = '';
+    changed = true;
+  }
+  if (changed) {
+    window.history.replaceState({}, document.title, u.pathname + u.search + u.hash);
+  }
+  var q = u.searchParams.get('q') || '';
 
   function loadGoogleCSE() {
     gcseBox.hidden = false;

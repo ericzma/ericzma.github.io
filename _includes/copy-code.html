@@ -1,7 +1,7 @@
 <script>
 (function () {
   if (!navigator.clipboard) return;
-  document.querySelectorAll('article pre').forEach(function (pre) {
+  document.querySelectorAll('main pre').forEach(function (pre) {
     if (pre.parentElement && pre.parentElement.classList.contains('code-wrap')) return;
     var code = pre.querySelector('code') || pre;
     var wrap = document.createElement('div');

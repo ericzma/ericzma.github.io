@@ -16,6 +16,7 @@
   --card-bg: #ffffff;
   --btn-bg: rgba(255, 255, 255, 0.9);
   --btn-hover-bg: #e9ecef;
+  --focus-ring: rgba(10, 88, 202, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +36,7 @@
     --card-bg: #161b22;
     --btn-bg: rgba(33, 38, 45, 0.92);
     --btn-hover-bg: #30363d;
+    --focus-ring: rgba(88, 166, 255, 0.25);
   }
 }
 

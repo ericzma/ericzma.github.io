@@ -17,7 +17,7 @@
           {%- assign heading_text = after_open | split: close_tag | first | strip_html | strip -%}
           {%- if id_part != "" and heading_text != "" -%}
             {%- assign toc_count = toc_count | plus: 1 -%}
-            {%- capture item %}<li class="toc-h{{ level }}"><a href="#{{ id_part | escape }}">{{ heading_text | escape }}</a></li>{% endcapture -%}
+            {%- capture item %}<li class="toc-h{{ level }}"><a href="#{{ id_part | escape }}">{{ heading_text }}</a></li>{% endcapture -%}
             {%- assign toc_items = toc_items | append: item -%}
           {%- endif -%}
         {%- endif -%}

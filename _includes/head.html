@@ -1,5 +1,9 @@
 {%- assign og_title = page.title | default: site.title -%}
-{%- assign canonical_url = page.canonical | default: page.url | replace: 'index.html', '' | absolute_url -%}
+{%- if page.canonical -%}
+  {%- assign canonical_url = page.canonical -%}
+{%- else -%}
+  {%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
+{%- endif -%}
 {%- assign meta_desc = page.description -%}
 {%- if meta_desc == nil or meta_desc == '' -%}
   {%- if page.layout == 'post' and page.excerpt -%}
