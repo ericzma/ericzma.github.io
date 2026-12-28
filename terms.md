@@ -1,7 +1,6 @@
 ---
 layout: page
 title: Terms and Policy
-nav_exclude: true
 ---
 
 All content on this site is provided for **information and reference purposes

@@ -3,12 +3,25 @@ layout: default
 ---
 <article>
   <header class="post-header">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a> &rsaquo; <a href="{{ '/posts/' | relative_url }}">Posts</a>
+    </nav>
     <h1>{{ page.title | escape }}</h1>
-    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author %} &middot; {{ page.author | escape }}{% endif %}</p>
+    <p class="meta">
+      <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if page.author %} &middot; <span class="post-author">{{ page.author | escape }}</span>{% endif -%}
+      {%- assign pub_day = page.date | date: "%Y-%m-%d" -%}
+      {%- assign mod_day = page.last_modified_at | date: "%Y-%m-%d" -%}
+      {%- if page.last_modified_at and mod_day != pub_day %} &middot; <span class="post-updated">updated {{ page.last_modified_at | date: "%B %-d, %Y" }}</span>{% endif -%}
+    </p>
   </header>
+
+  {%- include toc.html html=content %}
 
   {{ content }}
 </article>
 <footer class="post-footer">
   <p>To leave comments or report issues, please create a PR or report an issue at <a href="https://github.com/ericzma/ericzma.github.io" target="_blank" rel="noopener">https://github.com/ericzma/ericzma.github.io</a>.</p>
 </footer>
+{%- include keep-reading.html %}
+<a class="back" href="{{ '/posts/' | relative_url }}">&larr; All posts</a>

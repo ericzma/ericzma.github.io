@@ -1,7 +1,6 @@
 ---
 layout: page
 title: Eric (Zhiqiang) Ma
-nav_exclude: true
 ---
 
 I am a technical professional who combines hands-on expertise in designing
@@ -25,14 +24,14 @@ or
 
 ## Contact
 
-Email: zma [at] [this website domain]
+Email: <span class="email-contact">zma [at] ericzma.com</span>
 
 ## Recent Posts
 
 {% for post in site.posts limit: 10 %}
 <article class="recent-post">
   <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-  <p class="meta"><time>{{ post.date | date: "%B %-d, %Y" }}</time> &middot; {{ post.author | default: site.author | escape }}</p>
+  <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time> &middot; {{ post.author | default: site.author | escape }}</p>
 </article>
 {% endfor %}
 

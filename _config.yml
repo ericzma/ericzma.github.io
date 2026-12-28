@@ -1,7 +1,14 @@
 title: Eric's Site
 description: Eric (Zhiqiang) Ma's personal site
 author: Eric Ma
+url: https://www.ericzma.com
+baseurl: ""
 permalink: /:title/
 plugins:
   - jekyll-sitemap
   - jekyll-feed
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock
