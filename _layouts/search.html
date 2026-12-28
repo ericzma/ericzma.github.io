@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+
+{{ content }}
+
+<!-- Pagefind instant site search (built in CI), with Google Programmable Search fallback -->
+<div id="pagefind-search" class="pagefind-wrapper" hidden></div>
+<div id="gcse-fallback" class="gcse-search-wrapper" hidden>
+  <gcse:search enablehistory="false"></gcse:search>
+</div>
+<script>
+(function () {
+  var pfBox = document.getElementById('pagefind-search');
+  var gcseBox = document.getElementById('gcse-fallback');
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get('q') || '';
+
+  function loadGoogleCSE() {
+    gcseBox.hidden = false;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://cse.google.com/cse.js?cx=003350445629016838803:zlbpw34xoz4';
+    document.head.appendChild(s);
+  }
+
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '{{ "/pagefind/pagefind-ui.css" | relative_url }}';
+  document.head.appendChild(css);
+
+  var js = document.createElement('script');
+  js.src = '{{ "/pagefind/pagefind-ui.js" | relative_url }}';
+  js.onload = function () {
+    if (typeof window.PagefindUI !== 'function') {
+      loadGoogleCSE();
+      return;
+    }
+    pfBox.hidden = false;
+    var ui = new window.PagefindUI({
+      element: '#pagefind-search',
+      showSubResults: true,
+      showImages: false,
+      excerptLength: 25
+    });
+    if (q) {
+      ui.triggerSearch(q);
+    }
+  };
+  js.onerror = loadGoogleCSE;
+  document.head.appendChild(js);
+})();
+</script>

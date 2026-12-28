@@ -1,3 +1,7 @@
 <footer class="site">
-  <p>&copy; {{ site.time | date: "%Y" }} {{ site.author | default: site.title | escape }}<a href="{{ '/posts/' | relative_url }}">Posts</a><a href="{{ '/terms/' | relative_url }}">Terms</a></p>
+  <span>&copy; {{ site.time | date: "%Y" }} {{ site.author | default: site.title | escape }}</span>
+  <a href="{{ '/posts/' | relative_url }}">Posts</a>
+  <a href="{{ '/search/' | relative_url }}">Search</a>
+  <a href="{{ '/terms/' | relative_url }}">Terms</a>
+  <span class="footer-msg">Report issues or contribute: <a href="https://github.com/ericzma/ericzma.github.io" target="_blank" rel="noopener">GitHub</a></span>
 </footer>

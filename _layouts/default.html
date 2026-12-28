@@ -5,13 +5,41 @@
 
   <body>
 
-    <main>
+    <main{% if page.layout == 'search' or page.url == '/404.html' %} data-pagefind-ignore="all"{% endif %}>
       {%- include header.html -%}
 
       {{ content }}
 
       {%- include footer.html -%}
     </main>
+
+    <!-- Clean up gsc.tab parameter from URL if present (Google CSE fallback) -->
+    <script>
+    (function () {
+      var url = window.location.href;
+      var cleaned = url.replace(/[?&]gsc\.tab=\d+/, '').replace(/#gsc\.tab=\d+/, '');
+      if (cleaned !== url) {
+        window.history.replaceState({}, document.title, cleaned);
+      }
+    })();
+    </script>
+
+    <!-- Email obfuscation: assemble the address with JS so scrapers
+         never see it in the raw HTML source -->
+    <script>
+    (function () {
+      var addr = ['zma', '@', 'eric', 'zma', '.', 'com'].join('');
+      document.querySelectorAll('.email-contact').forEach(function (el) {
+        var a = document.createElement('a');
+        a.href = 'mai' + 'lto:' + addr;
+        a.textContent = addr;
+        el.textContent = '';
+        el.appendChild(a);
+      });
+    })();
+    </script>
+
+    {%- include copy-code.html -%}
 
     <!-- Default Statcounter code for Eric's Blog
     http://www.ericzma.com/blog/ -->

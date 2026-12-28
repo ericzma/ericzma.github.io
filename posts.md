@@ -5,7 +5,7 @@ title: Posts
 
 <ul class="posts">
 {% for post in site.posts %}
-  <li><time>{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
 {% endfor %}
 </ul>
 

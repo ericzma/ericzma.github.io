@@ -1,0 +1,35 @@
+{%- assign words = include.html | strip_html | number_of_words -%}
+{%- if words >= 600 -%}
+  {%- assign toc_items = "" -%}
+  {%- assign toc_count = 0 -%}
+  {%- assign parts = include.html | split: '<h' -%}
+  {%- for part in parts offset: 1 -%}
+    {%- assign level = part | slice: 0, 1 -%}
+    {%- assign next_ch = part | slice: 1, 1 -%}
+    {%- if level == "2" or level == "3" -%}
+      {%- if next_ch == " " or next_ch == ">" -%}
+        {%- assign open_attrs = part | split: '>' | first -%}
+        {%- if open_attrs contains 'id="' -%}
+          {%- assign id_part = open_attrs | split: 'id="' | last | split: '"' | first -%}
+          {%- assign open_tag = open_attrs | append: '>' -%}
+          {%- assign after_open = part | remove_first: open_tag -%}
+          {%- assign close_tag = '</h' | append: level | append: '>' -%}
+          {%- assign heading_text = after_open | split: close_tag | first | strip_html | strip -%}
+          {%- if id_part != "" and heading_text != "" -%}
+            {%- assign toc_count = toc_count | plus: 1 -%}
+            {%- capture item %}<li class="toc-h{{ level }}"><a href="#{{ id_part | escape }}">{{ heading_text | escape }}</a></li>{% endcapture -%}
+            {%- assign toc_items = toc_items | append: item -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if toc_count >= 3 -%}
+<details class="toc">
+  <summary>Table of contents</summary>
+  <nav id="TableOfContents" aria-label="Table of contents">
+    <ul>{{ toc_items }}</ul>
+  </nav>
+</details>
+  {%- endif -%}
+{%- endif -%}

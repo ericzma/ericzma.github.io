@@ -31,6 +31,8 @@ jobs:
       - run: jekyll build --destination _site
         env:
           JEKYLL_ENV: production
+      # Build chunked full-text search index for /search/
+      - run: npx --yes pagefind@1 --site _site --exclude-selectors "header.site,footer.site,.keep-reading,.crumbs,.post-footer"
       # Pages serves the Actions artifact without Jekyll processing, so this
       # is only a guard in case the Pages source ever flips to a branch.
       - run: touch _site/.nojekyll
