@@ -5,14 +5,15 @@ layout: default
 
 {{ content }}
 
-<!-- Google Programmable Search. The element reads ?q= from the URL and
-     runs that search when the page loads. -->
+<!-- Google Programmable Search. autoSearchOnLoad runs the query in the
+     ?q= URL parameter on page load, which is how the 404 search form and
+     the SearchAction JSON-LD reach results. -->
 <div id="gcse-search" class="gcse-search-wrapper" hidden>
-  <gcse:search enablehistory="false" queryParameterName="q"></gcse:search>
+  <div class="gcse-search" data-enableHistory="false" data-autoSearchOnLoad="true" data-queryParameterName="q"></div>
 </div>
 <script>
 (function () {
-  // Drop the gsc.tab state Google appends to the URL.
+  // Drop the gsc.tab state Google appends to the URL (stale back-button history).
   var u = new URL(window.location.href);
   var changed = false;
   if (u.searchParams.has('gsc.tab')) {

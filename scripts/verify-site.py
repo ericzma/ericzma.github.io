@@ -139,7 +139,10 @@ class GuardrailRunner:
             html = self.get("/search/")
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', html, re.I), "/search/ missing noindex"
             assert "cse.google.com/cse.js?cx=003350445629016838803:zlbpw34xoz4" in html, "/search/ missing Google CSE"
-            assert "<gcse:search" in html, "/search/ missing gcse:search element"
+            assert 'class="gcse-search"' in html, "/search/ missing gcse-search element"
+            assert 'data-queryParameterName="q"' in html, "/search/ missing ?q= query parameter wiring"
+            assert 'data-autoSearchOnLoad="true"' in html, "/search/ should auto-run ?q= on load"
+            assert 'data-enableHistory="false"' in html, "/search/ should disable CSE history"
             assert "pagefind" not in html.lower(), "/search/ still references Pagefind"
             assert_no_ads(html, "/search/")
             return "noindex, Google CSE, no Pagefind, no ads"
