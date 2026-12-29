@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Post-deploy / local site guardrail suite for https://www.ericzma.com/.
 
-Verifies SEO metadata, JSON-LD, Atom feed, sitemap, robots.txt, Pagefind + CSE
-search, 404 search form, TOC, dark mode, Rouge styles, and zero-ads guarantee.
+Verifies SEO metadata, JSON-LD, Atom feed, sitemap, robots.txt, Google
+Programmable Search, 404 search form, TOC, dark mode, Rouge styles, and zero-ads guarantee.
 
 Usage:
     python3 scripts/verify-site.py
@@ -138,14 +138,14 @@ class GuardrailRunner:
         def test_search():
             html = self.get("/search/")
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', html, re.I), "/search/ missing noindex"
-            assert "pagefind-ui.js" in html, "/search/ missing Pagefind UI"
-            assert "003350445629016838803:zlbpw34xoz4" in html, "/search/ missing Google CSE ID"
-            assert 'data-pagefind-ignore="all"' in html, "/search/ should ignore itself in Pagefind"
+            assert "cse.google.com/cse.js?cx=003350445629016838803:zlbpw34xoz4" in html, "/search/ missing Google CSE"
+            assert 'class="gcse-search"' in html, "/search/ missing gcse-search element"
+            assert 'data-queryParameterName="q"' in html, "/search/ missing ?q= query parameter wiring"
+            assert 'data-autoSearchOnLoad="true"' in html, "/search/ should auto-run ?q= on load"
+            assert 'data-enableHistory="false"' in html, "/search/ should disable CSE history"
+            assert "pagefind" not in html.lower(), "/search/ still references Pagefind"
             assert_no_ads(html, "/search/")
-            pf_js = self.get("/pagefind/pagefind-ui.js")
-            pf_css = self.get("/pagefind/pagefind-ui.css")
-            assert len(pf_js) > 1000 and len(pf_css) > 100, "Pagefind UI assets too small"
-            return "noindex, Pagefind assets, CSE fallback, no ads"
+            return "noindex, Google CSE, no Pagefind, no ads"
 
         def test_404():
             not_found = self.get("/this-page-should-404-guardrail/", expected_status=404)
@@ -195,7 +195,7 @@ class GuardrailRunner:
         self.check("Stylesheet, dark mode, Rouge & favicon", test_css_and_favicon)
         self.check("Atom feed (/feed.xml)", test_feed)
         self.check("Sitemap & robots.txt", test_sitemap_and_robots)
-        self.check("Search page & Pagefind index", test_search)
+        self.check("Search page (Google CSE)", test_search)
         self.check("404 page", test_404)
         self.check("Blog posts (TOC, JSON-LD, excerpts)", test_posts)
         self.check("Static pages", test_static_pages)
